@@ -15,6 +15,11 @@ jobs:
       - name: Build
         working-directory: FolderCraft
         run: make clean package FINALPACKAGE=1
+      - name: Show deb contents
+        working-directory: FolderCraft
+        run: |
+          ls -la packages
+          dpkg-deb -c packages/*.deb || (cd packages && ar t *.deb)
       - uses: actions/upload-artifact@v4
         with:
           name: FolderCraft-deb
