@@ -8,9 +8,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: Randomblock1/theos-action@v1
+      - name: Unzip project
+        run: |
+          unzip -q FolderCraft.zip
+          ls -la FolderCraft
       - name: Build
+        working-directory: FolderCraft
         run: make clean package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
         with:
           name: FolderCraft-deb
-          path: packages/*.deb
+          path: FolderCraft/packages/*.deb
